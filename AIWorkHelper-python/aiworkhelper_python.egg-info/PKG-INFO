@@ -1,0 +1,74 @@
+Metadata-Version: 2.4
+Name: aiworkhelper-python
+Version: 0.1.0
+Summary: AIWorkHelper Python backend (FastAPI + LangChain)
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: pymongo>=4.8.0
+Requires-Dist: redis>=5.0.0
+Requires-Dist: PyJWT>=2.9.0
+Requires-Dist: bcrypt>=4.2.0
+Requires-Dist: pydantic-settings>=2.4.0
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: langchain<2.0.0,>=1.0.0
+Requires-Dist: langchain-openai<2.0.0,>=1.0.0
+Requires-Dist: pypdf>=5.0.0
+
+﻿# AIWorkHelper-python
+
+Python refactor of `AIWorkHelper-Java` using FastAPI + LangChain.
+
+## Tech Stack
+
+- Python 3.11+
+- FastAPI
+- MongoDB
+- Redis (+ RediSearch module)
+- LangChain + DashScope (OpenAI-compatible mode)
+- JWT
+- WebSocket
+
+## Quick Start
+
+1. Install dependencies
+
+```bash
+pip install -e .
+```
+
+2. Configure environment
+
+```bash
+copy .env.example .env
+```
+
+3. Start API + WebSocket (multi-port)
+
+```bash
+python -m app.run
+```
+
+- HTTP API: `http://127.0.0.1:8888`
+- WebSocket: `ws://127.0.0.1:9000/ws`
+
+## Main Endpoints
+
+- `POST /v1/user/login`
+- `GET /v1/user/{id}`
+- `GET /v1/user/list`
+- `POST /v1/todo`
+- `GET /v1/todo/list`
+- `POST /v1/approval`
+- `GET /v1/approval/list`
+- `GET /v1/dep/soa`
+- `POST /v1/chat`
+- `POST /v1/upload/file`
+- `WS /ws`
+
+## Notes
+
+- Login creates/uses default admin user: `root / 123456`.
+- Most REST APIs require `Authorization: Bearer <token>`.
+- AI tools include todo, approval, knowledge RAG, time parser, chat summary, and uploaded file memory.
